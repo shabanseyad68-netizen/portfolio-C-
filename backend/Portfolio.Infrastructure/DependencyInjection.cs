@@ -6,9 +6,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Portfolio.Application.Auth;
+using Portfolio.Application.Interfaces;
 using Portfolio.Infrastructure.Identity;
 using Portfolio.Infrastructure.Persistence;
+using Portfolio.Infrastructure.Repositories;
 using Portfolio.Infrastructure.Settings;
+using Portfolio.Infrastructure.Storage;
 
 namespace Portfolio.Infrastructure;
 
@@ -61,6 +64,8 @@ public static class DependencyInjection
         services.AddAuthorization();
 
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
         return services;
     }
