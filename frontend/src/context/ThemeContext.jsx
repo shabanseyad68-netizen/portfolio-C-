@@ -1,60 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo } from 'react';
 
-const THEME_STORAGE_KEY = 'portfolio_theme';
-
+// The portfolio is dark-only ("Obsidian & Electric Cyan"). The context is kept so
+// existing consumers keep working, but the theme can no longer change.
 const ThemeContext = createContext(null);
 
-function getInitialTheme() {
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') {
-      return stored;
-    }
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-  } catch {
-    // Fallback to light if storage is unavailable
-  }
-  return 'light';
-}
-
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(getInitialTheme);
-
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-
+    document.documentElement.classList.add('dark');
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      localStorage.removeItem('portfolio_theme');
     } catch {
-      // Ignore storage write errors
+      // Ignore storage errors
     }
-  }, [theme]);
-
-  const setTheme = useCallback((nextTheme) => {
-    if (nextTheme === 'light' || nextTheme === 'dark') {
-      setThemeState(nextTheme);
-    }
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const value = useMemo(
-    () => ({
-      theme,
-      isDark: theme === 'dark',
-      setTheme,
-      toggleTheme,
-    }),
-    [theme, setTheme, toggleTheme]
+    () => ({ theme: 'dark', isDark: true, setTheme: () => {}, toggleTheme: () => {} }),
+    []
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

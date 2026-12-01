@@ -1,4 +1,4 @@
-# Personal Developer Portfolio — Full-Stack Implementation Plan
+﻿# Personal Developer Portfolio — Full-Stack Implementation Plan
 
 ## 1. Project Overview
 A high-craft, decoupled Full-Stack Personal Developer Portfolio & Mini CMS built for a Full-Stack .NET Developer.
@@ -23,14 +23,16 @@ A high-craft, decoupled Full-Stack Personal Developer Portfolio & Mini CMS built
 
 ---
 
-## 3. Visual Identity & Design System (Editorial Minimalist)
-- **Style Philosophy:** Calm, open, high-craft editorial layout (inspired by Apple / European design studios). Avoid cluttered Bento boxes; rely on generous whitespace, bold typography, clean 1px dividers, and subtle Framer Motion reveals.
-- **Fonts:** `Plus Jakarta Sans` (Headings), `Inter` (Body), `JetBrains Mono` (Tech tags & metadata).
-- **Logo:** Minimalist geometric monogram `SS` in the navbar.
-- **Theme Tokens (`Light: Chalk & Oxblood` / `Dark: Noir & Oxblood`):**
-  - Light Background: `#F3F2EE` | Surface: `#FAF9F6` | Border: `#E3E2DC` | Text: `#1C1B1F` | Muted: `#5C5A62` | Accent: `#7C2D3A`
-  - Dark Background: `#0D0C0E` | Surface: `#151417` | Border: `#262429` | Text: `#F3F2EE` | Muted: `#9A98A0` | Accent: `#B84A5B`
-- **Hero Portrait Handling:** Support a high-contrast B&W studio portrait centered or asymmetrically staged with smooth bottom/edge gradient blending into the background canvas—never tightly crop the subject's face inside a narrow banner.
+## 3. Visual Identity & Design System (Obsidian & Electric Cyan: Dark-only Atmospheric Tech)
+- **Style Philosophy:** Sleek, high-craft, **dark-only** atmospheric tech portfolio. Deep obsidian canvas, soft diffused colour glows, crisp 1px geometric line-work and hollow outline display type. No light theme and no theme toggle.
+- **Atmospheric Canvas:** Background `#07090D`; fixed full-page SVG fractal-noise grain overlay (`opacity: 0.045`, `pointer-events: none`); diffused radial glows (`blur-[120px]`, `pointer-events: none`) in Cyan `#06B6D4`, Royal Blue `#2563EB` and Vivid Purple `#7C3AED` placed behind focal elements (hero portrait, biography dot grid, experience/projects accents, contact header). Smooth gradients, never harsh neon.
+- **Fonts (Google Fonts, loaded in `index.html`):** `Montserrat` 700/800 (headings), `Inter` 400/500 (body), `Space Mono` 400/700 regular + italic (nav, badges, capsules, labels).
+- **Theme Tokens (`frontend/src/styles/theme.css`):** Background `#07090D` | Surface `#0D1117` | Border `#1F2733` | Text `#F5F7FA` | Muted/body `#B8C0CC` | Accent (Electric Sky Blue) `#38B6FF` | Accent contrast (text on accent) `#07090D`.
+- **Hollow Outline Utility:** `.text-outline` = `color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.30)`, used for large years (`2022 - 2026`, `2024 - 2026`) and the full-width footer name `SHABAN SAYED`.
+- **Signature Components (`frontend/src/components/ui/Decorations.jsx`):** `EndpointLine` (1px white/75 line with hollow circle end caps), `DotMatrix` (5x6 grid of `#38B6FF` dots), `SectionHeading` (bold uppercase title + `h-1.5 w-32` `#38B6FF` bar), `DoubleChevron` (bold `>>` icon), `SkillCapsule` (hollow pill, `#38B6FF` hover), plus a `Glow` helper.
+- **Layout:** One sticky navbar (`bg-[#07090D]/80 backdrop-blur-md`) with IntersectionObserver scroll-spy and smooth anchor scrolling (also from `/projects/:slug`); sections in order: Hero, Biography & Tech Stack, Education & Certificates, Experience, Selected Projects, Get In Touch; one unified footer. Static resume content lives in `frontend/src/data/resumeHighlights.js`.
+- **Portraits:** `/images/hero-cutout.png` (transparent B&W cutout, Hero) and `/images/bio-portrait.jpg` (framed B&W portrait, Biography).
+- **Copy rules:** Always spell `PORTFOLIO` correctly and use current years (`PORTFOLIO 2026`).
 
 ---
 

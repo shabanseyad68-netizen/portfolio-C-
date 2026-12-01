@@ -9,11 +9,12 @@
     scroll-behavior: smooth;
     background-color: var(--color-bg);
     color: var(--color-text);
+    overflow-x: clip;
   }
 
   body {
     @apply bg-bg text-content font-body antialiased;
-    transition: background-color 220ms ease, color 220ms ease;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -21,7 +22,7 @@
   }
 
   ::selection {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent);
+    background-color: #38B6FF;
+    color: #07090D;
   }
 }

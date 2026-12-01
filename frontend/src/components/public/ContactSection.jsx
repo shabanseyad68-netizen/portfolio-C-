@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Mail } from 'lucide-react';
+import { Mail, MapPin, Phone, Share2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/BrandIcons';
 import Reveal from '../common/Reveal';
-import SectionHeading from '../common/SectionHeading';
-import Button from '../ui/Button';
+import Spinner from '../ui/Spinner';
+import { Glow } from '../ui/Decorations';
 import { useToast } from '../ui/Toast';
 import { getErrorMessage, sendContactMessage } from '../../api/portfolioApi';
 
@@ -22,15 +22,31 @@ function validate(values) {
 function Field({ label, error, children }) {
   return (
     <label className="block">
-      <span className="font-mono text-xs uppercase tracking-wider text-muted">{label}</span>
+      <span className="font-mono text-xs uppercase tracking-widest text-[#B8C0CC]">{label}</span>
       {children}
-      {error && <span className="mt-1.5 block text-xs text-danger">{error}</span>}
+      {error && (
+        <span role="alert" className="mt-1.5 block text-xs text-danger">
+          {error}
+        </span>
+      )}
     </label>
   );
 }
 
 const inputClass =
-  'mt-2 w-full border-0 border-b border-border bg-transparent py-2.5 text-content placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-0';
+  'mt-2 w-full border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-[#B8C0CC]/40 transition-colors focus:border-[#38B6FF] focus:outline-none focus:ring-0';
+
+function InfoColumn({ icon: Icon, title, children }) {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <Icon className="h-11 w-11 text-[#38B6FF]" strokeWidth={1.25} />
+      <h3 className="mt-4 font-heading text-base font-bold text-white">{title}</h3>
+      <div className="mt-2 space-y-1 break-words text-sm text-[#B8C0CC]">{children}</div>
+    </div>
+  );
+}
+
+const linkClass = 'transition-colors hover:text-[#38B6FF]';
 
 export default function ContactSection({ profile }) {
   const toast = useToast();
@@ -66,41 +82,80 @@ export default function ContactSection({ profile }) {
     }
   };
 
-  const links = [
-    profile.email && { href: `mailto:${profile.email}`, label: profile.email, icon: Mail },
-    profile.gitHubUrl && { href: profile.gitHubUrl, label: 'GitHub', icon: GithubIcon },
-    profile.linkedInUrl && { href: profile.linkedInUrl, label: 'LinkedIn', icon: LinkedinIcon },
-  ].filter(Boolean);
+  const portfolioHost = typeof window !== 'undefined' ? window.location.host : '';
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-      <SectionHeading eyebrow="Contact" title="Let's work together" />
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden pb-16 pt-20 sm:pt-28">
+      {/* Soft cyan / purple top glow */}
+      <Glow color="cyan" className="left-[12%] top-[-12%] h-[260px] w-[260px] opacity-45 sm:h-[380px] sm:w-[380px]" />
+      <Glow color="purple" className="right-[10%] top-[-10%] h-[260px] w-[260px] opacity-45 sm:h-[380px] sm:w-[380px]" />
 
-      <div className="grid gap-16 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <p className="text-lg leading-relaxed text-muted">
-            Have a project, an opportunity, or just want to say hello? Send a message or reach out directly.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {links.map(({ href, label, icon: Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-content transition-colors hover:text-accent"
-                >
-                  <Icon className="h-4 w-4 text-accent" />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal className="text-center">
+          <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+            Get In Touch
+          </h2>
+          <p className="mt-3 font-mono text-xs italic text-[#38B6FF] sm:text-sm">Let&apos;s Work Together</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="md:col-span-7">
-          <form onSubmit={handleSubmit} noValidate className="space-y-7">
-            <div className="grid gap-7 sm:grid-cols-2">
+        <Reveal delay={0.05} className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <InfoColumn icon={Phone} title="Phone & Mobile">
+            <p>Available on request</p>
+            <p>
+              <a href={`mailto:${profile.email}`} className={linkClass}>
+                Reach out by email
+              </a>
+            </p>
+          </InfoColumn>
+
+          <InfoColumn icon={Mail} title="Email & Portfolio">
+            {profile.email && (
+              <p>
+                <a href={`mailto:${profile.email}`} className={linkClass}>
+                  {profile.email}
+                </a>
+              </p>
+            )}
+            {portfolioHost && <p>{portfolioHost}</p>}
+          </InfoColumn>
+
+          <InfoColumn icon={MapPin} title="Location">
+            <p>{profile.location || 'Egypt'}</p>
+            {profile.isAvailable && <p className="text-[#38B6FF]">Open to opportunities</p>}
+          </InfoColumn>
+
+          <InfoColumn icon={Share2} title="Social Media">
+            {profile.gitHubUrl && (
+              <p>
+                <a
+                  href={profile.gitHubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 ${linkClass}`}
+                >
+                  <GithubIcon className="h-4 w-4 text-[#38B6FF]" /> GitHub
+                </a>
+              </p>
+            )}
+            {profile.linkedInUrl && (
+              <p>
+                <a
+                  href={profile.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 ${linkClass}`}
+                >
+                  <LinkedinIcon className="h-4 w-4 text-[#38B6FF]" /> LinkedIn
+                </a>
+              </p>
+            )}
+            {!profile.gitHubUrl && !profile.linkedInUrl && <p>Coming soon</p>}
+          </InfoColumn>
+        </Reveal>
+
+        <Reveal delay={0.1} className="mx-auto mt-16 max-w-2xl">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               <Field label="Name" error={errors.senderName}>
                 <input type="text" value={values.senderName} onChange={update('senderName')} maxLength={150} autoComplete="name" className={inputClass} />
               </Field>
@@ -114,9 +169,14 @@ export default function ContactSection({ profile }) {
             <Field label="Message" error={errors.messageBody}>
               <textarea rows={5} value={values.messageBody} onChange={update('messageBody')} maxLength={4000} className={`${inputClass} resize-none`} />
             </Field>
-            <Button type="submit" size="lg" isLoading={submitting}>
-              Send message
-            </Button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 bg-[#38B6FF] px-8 text-sm font-bold text-[#07090D] transition-colors hover:bg-[#6CCBFF] disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
+            >
+              {submitting && <Spinner size="sm" className="text-current" />}
+              Send Message
+            </button>
           </form>
         </Reveal>
       </div>

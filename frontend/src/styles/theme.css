@@ -1,47 +1,52 @@
-/* Single source of truth for Chalk & Oxblood (Light) and Noir & Oxblood (Dark) tokens & fonts. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+/* Single source of truth for the "Obsidian & Electric Cyan" dark-only design system. */
 
 :root {
-  /* Palette: Chalk & Oxblood (Light) */
-  --color-bg: #F3F2EE;
-  --color-surface: #FAF9F6;
-  --color-border: #E3E2DC;
-  --color-text: #1C1B1F;
-  --color-muted: #5C5A62;
-  --color-accent: #7C2D3A;
-  --color-accent-hover: #65232E;
-  --color-accent-soft: rgba(124, 45, 58, 0.1);
-  --color-accent-contrast: #FAF9F6;
+  /* Palette: Obsidian & Electric Cyan (Dark-only) */
+  --color-bg: #07090D;
+  --color-surface: #0D1117;
+  --color-border: #1F2733;
+  --color-text: #F5F7FA;
+  --color-muted: #B8C0CC;
+  --color-accent: #38B6FF;
+  --color-accent-hover: #6CCBFF;
+  --color-accent-soft: rgba(56, 182, 255, 0.16);
+  --color-accent-contrast: #07090D;
+
+  /* Ambient glow hues */
+  --glow-cyan: #06B6D4;
+  --glow-blue: #2563EB;
+  --glow-purple: #7C3AED;
 
   /* Semantic Status Tokens */
-  --color-success: #2F6F4E;
-  --color-danger: #A63434;
-  --color-warning: #9A6724;
+  --color-success: #4ADE9B;
+  --color-danger: #FF6B7A;
+  --color-warning: #F5B94A;
 
   /* Typography */
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-  color-scheme: light;
-}
-
-.dark {
-  /* Palette: Noir & Oxblood (Dark) */
-  --color-bg: #0D0C0E;
-  --color-surface: #151417;
-  --color-border: #262429;
-  --color-text: #F3F2EE;
-  --color-muted: #9A98A0;
-  --color-accent: #B84A5B;
-  --color-accent-hover: #CC5A6C;
-  --color-accent-soft: rgba(184, 74, 91, 0.16);
-  --color-accent-contrast: #FAF9F6;
-
-  /* Semantic Status Tokens */
-  --color-success: #4EA879;
-  --color-danger: #DF6565;
-  --color-warning: #D49B4B;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
 
   color-scheme: dark;
+}
+
+/* Fixed, full-page SVG fractal-noise grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* Hollow outline display text (years, footer name) — static single-weight font avoids variable-font stroke overlaps */
+.text-outline {
+  font-family: 'Archivo Black', sans-serif !important;
+  font-weight: 400 !important;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.30);
+  paint-order: stroke fill;
 }

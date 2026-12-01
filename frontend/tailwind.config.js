@@ -19,6 +19,10 @@ export default {
         success: 'var(--color-success)',
         danger: 'var(--color-danger)',
         warning: 'var(--color-warning)',
+        // Obsidian & Electric Cyan literals (support opacity modifiers)
+        obsidian: '#07090D',
+        electric: '#38B6FF',
+        silver: '#B8C0CC',
       },
       fontFamily: {
         heading: 'var(--font-heading)',

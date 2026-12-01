@@ -1,10 +1,10 @@
 export default function Skeleton({ className = '' }) {
-  return <div className={`animate-pulse rounded-md bg-border/70 ${className}`} aria-hidden="true" />;
+  return <div className={`animate-pulse rounded-md bg-white/10 ${className}`} aria-hidden="true" />;
 }
 
 export function HomeSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-24" role="status" aria-label="Loading portfolio">
+    <div className="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8" role="status" aria-label="Loading portfolio">
       <div className="grid items-center gap-16 md:grid-cols-2">
         <div className="space-y-5">
           <Skeleton className="h-6 w-40" />

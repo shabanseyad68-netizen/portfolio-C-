@@ -1,53 +1,73 @@
-import { Mail, MapPin } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../common/BrandIcons';
 import Reveal from '../common/Reveal';
-import SectionHeading from '../common/SectionHeading';
+import { DotMatrix, Glow, SectionHeading, SkillCapsule } from '../ui/Decorations';
 
-export default function AboutSection({ profile }) {
-  const paragraphs = (profile.bio || '').split(/\n+/).filter(Boolean);
+const FALLBACK_BIO_PARAGRAPHS = [
+  'I am a Computer Science student and Full-Stack .NET Developer passionate about building clean, maintainable web applications from database schema to user interface. My core backend stack centers on C#, ASP.NET Core Web API, Entity Framework Core, and SQL Server, paired with modern React and Tailwind CSS on the frontend.',
+  'Through academic coursework, the DEPI Full-Stack .NET track, and freelance engineering projects, I focus on writing well-structured code, designing intuitive REST APIs, and shipping dependable software that solves real-world problems.',
+];
+
+function isPlaceholderBio(bio) {
+  const trimmed = (bio || '').trim();
+  return !trimmed || trimmed.length < 40 || /^welcome to my portfolio\.?$/i.test(trimmed);
+}
+
+export default function AboutSection({ profile, skills = [] }) {
+  const apiParagraphs = (profile.bio || '').split(/\n+/).filter(Boolean);
+  const paragraphs = isPlaceholderBio(profile.bio) ? FALLBACK_BIO_PARAGRAPHS : apiParagraphs;
 
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-      <SectionHeading eyebrow="About" title="A little about me" />
+    <section id="about" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
+      <Glow color="blue" className="left-[12%] top-[8%] h-[320px] w-[320px] opacity-45 sm:h-[440px] sm:w-[440px]" />
+      <Glow color="purple" className="right-[22%] top-[-4%] h-[260px] w-[260px] opacity-40" />
 
-      <div className="grid gap-12 md:grid-cols-12">
-        <Reveal className="space-y-5 text-lg leading-relaxed text-content/90 md:col-span-8">
-          {paragraphs.length ? paragraphs.map((p, i) => <p key={i}>{p}</p>) : <p className="text-muted">Bio coming soon.</p>}
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 md:grid-cols-12 lg:gap-16">
+        {/* Portrait with overlapping DotMatrix above (z-20) and bottom-left Cyan glow */}
+        <Reveal className="md:col-span-5">
+          <div className="relative mx-auto w-full max-w-md pt-6 sm:pt-8">
+            <Glow
+              color="cyan"
+              className="-bottom-12 -left-12 z-0 h-[240px] w-[240px] opacity-50 sm:h-[300px] sm:w-[300px]"
+            />
+
+            <div className="relative z-10 overflow-hidden border border-white/10 bg-[#0D1117]">
+              <img
+                src="/images/bio-portrait.jpg"
+                alt={`${profile.fullName || 'Shaban Sayed'} biography portrait`}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover object-top contrast-110"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06B6D4]/25 to-transparent" />
+            </div>
+
+            <DotMatrix className="pointer-events-none absolute -right-4 top-0 z-20 sm:-right-8 sm:top-0" />
+          </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="md:col-span-4">
-          <ul className="space-y-4 text-sm">
-            {profile.location && (
-              <li className="flex items-center gap-3 text-muted">
-                <MapPin className="h-4 w-4 text-accent" />
-                {profile.location}
-              </li>
-            )}
-            {profile.email && (
-              <li>
-                <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-muted transition-colors hover:text-content">
-                  <Mail className="h-4 w-4 text-accent" />
-                  {profile.email}
-                </a>
-              </li>
-            )}
-            {profile.gitHubUrl && (
-              <li>
-                <a href={profile.gitHubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted transition-colors hover:text-content">
-                  <GithubIcon className="h-4 w-4 text-accent" />
-                  GitHub
-                </a>
-              </li>
-            )}
-            {profile.linkedInUrl && (
-              <li>
-                <a href={profile.linkedInUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted transition-colors hover:text-content">
-                  <LinkedinIcon className="h-4 w-4 text-accent" />
-                  LinkedIn
-                </a>
-              </li>
-            )}
-          </ul>
+        {/* Bio + skills */}
+        <Reveal delay={0.1} className="md:col-span-7">
+          <SectionHeading>My Biography</SectionHeading>
+
+          <div className="mt-8 space-y-5 text-base leading-relaxed text-[#B8C0CC]">
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+
+          <h3 className="mt-10 font-heading text-xl font-bold text-white">Tech Stack &amp; Skills</h3>
+          {skills.length ? (
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {skills.map((skill) => (
+                <li key={skill.id}>
+                  <SkillCapsule>{skill.name}</SkillCapsule>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-[#B8C0CC]">
+              Skills will appear here once added from the dashboard.
+            </p>
+          )}
         </Reveal>
       </div>
     </section>

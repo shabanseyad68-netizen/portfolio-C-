@@ -6,11 +6,10 @@ import Footer from '../components/layout/Footer';
 import { HomeSkeleton } from '../components/common/Skeleton';
 import HeroSection from '../components/public/HeroSection';
 import AboutSection from '../components/public/AboutSection';
-import SkillsSection from '../components/public/SkillsSection';
+import EducationSection from '../components/public/EducationSection';
+import ExperienceSection from '../components/public/ExperienceSection';
 import ProjectsSection from '../components/public/ProjectsSection';
-import CertificatesSection from '../components/public/CertificatesSection';
 import ContactSection from '../components/public/ContactSection';
-import Button from '../components/ui/Button';
 
 export default function HomePage() {
   const { hash } = useLocation();
@@ -34,6 +33,12 @@ export default function HomePage() {
     return () => controller.abort();
   }, [attempt]);
 
+  // Start at the top when arriving without a hash (e.g. back from /projects/:slug)
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Scroll smoothly to hash after data renders (e.g. arriving from /projects/:slug)
   useEffect(() => {
     if (data && hash) {
@@ -44,28 +49,32 @@ export default function HomePage() {
   }, [data, hash]);
 
   return (
-    <div className="min-h-screen bg-bg text-content">
+    <div className="relative min-h-screen overflow-x-clip bg-bg text-content">
       <Navbar />
       {error ? (
         <div className="mx-auto max-w-md px-6 py-32 text-center">
-          <p className="text-muted">{error}</p>
-          <Button className="mt-6" variant="secondary" onClick={retry}>
+          <p className="text-[#B8C0CC]">{error}</p>
+          <button
+            type="button"
+            onClick={retry}
+            className="mt-6 inline-flex h-11 items-center border border-white/40 px-6 text-sm font-medium text-white transition-colors hover:border-[#38B6FF] hover:text-[#38B6FF]"
+          >
             Try again
-          </Button>
+          </button>
         </div>
       ) : !data ? (
         <HomeSkeleton />
       ) : (
         <main>
           <HeroSection profile={data.profile} />
-          <AboutSection profile={data.profile} />
-          <SkillsSection skills={data.skills} />
+          <AboutSection profile={data.profile} skills={data.skills} />
+          <EducationSection certificates={data.certificates} />
+          <ExperienceSection />
           <ProjectsSection projects={data.projects} />
-          <CertificatesSection certificates={data.certificates} />
           <ContactSection profile={data.profile} />
         </main>
       )}
-      <Footer name={data?.profile.fullName || 'Shaban Sayed'} />
+      <Footer />
     </div>
   );
 }
