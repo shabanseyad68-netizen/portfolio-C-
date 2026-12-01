@@ -1,6 +1,8 @@
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi.Models;
 using Portfolio.API.Middleware;
+using Portfolio.Application.Admin;
 using Portfolio.Application.Public;
 using Portfolio.Infrastructure;
 using Portfolio.Infrastructure.Persistence;
@@ -9,8 +11,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IPublicPortfolioService, PublicPortfolioService>();
+builder.Services.AddScoped<IAdminStatsService, AdminStatsService>();
+builder.Services.AddScoped<IAdminProfileService, AdminProfileService>();
+builder.Services.AddScoped<IAdminSkillService, AdminSkillService>();
+builder.Services.AddScoped<IAdminCertificateService, AdminCertificateService>();
+builder.Services.AddScoped<IAdminProjectService, AdminProjectService>();
+builder.Services.AddScoped<IAdminMessageService, AdminMessageService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     // Return validation failures in the same shape as the global error handler.

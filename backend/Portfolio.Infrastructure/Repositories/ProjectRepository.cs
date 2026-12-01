@@ -11,6 +11,16 @@ public class ProjectRepository : GenericRepository<Project>, IProjectRepository
     {
     }
 
+    public async Task<IReadOnlyList<Project>> GetAllWithImagesOrderedAsync(CancellationToken cancellationToken = default)
+    {
+        return await DbSet
+            .AsNoTracking()
+            .Include(p => p.Images)
+            .OrderBy(p => p.DisplayOrder)
+            .ThenByDescending(p => p.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Project>> GetVisibleWithImagesOrderedAsync(CancellationToken cancellationToken = default)
     {
         return await DbSet
@@ -40,5 +50,10 @@ public class ProjectRepository : GenericRepository<Project>, IProjectRepository
         return await DbSet
             .Include(p => p.Images)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+    }
+
+    public async Task<int> GetTotalViewCountAsync(CancellationToken cancellationToken = default)
+    {
+        return await DbSet.SumAsync(p => p.ViewCount, cancellationToken);
     }
 }
