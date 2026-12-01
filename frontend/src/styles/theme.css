@@ -1,22 +1,47 @@
-/* Single source of truth for theme colors and fonts. */
+/* Single source of truth for Chalk & Oxblood (Light) and Noir & Oxblood (Dark) tokens & fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
 :root {
+  /* Palette: Chalk & Oxblood (Light) */
   --color-bg: #F3F2EE;
   --color-surface: #FAF9F6;
   --color-border: #E3E2DC;
   --color-text: #1C1B1F;
   --color-muted: #5C5A62;
   --color-accent: #7C2D3A;
+  --color-accent-hover: #65232E;
+  --color-accent-soft: rgba(124, 45, 58, 0.1);
+  --color-accent-contrast: #FAF9F6;
 
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Semantic Status Tokens */
+  --color-success: #2F6F4E;
+  --color-danger: #A63434;
+  --color-warning: #9A6724;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  color-scheme: light;
 }
 
 .dark {
+  /* Palette: Noir & Oxblood (Dark) */
   --color-bg: #0D0C0E;
   --color-surface: #151417;
   --color-border: #262429;
   --color-text: #F3F2EE;
   --color-muted: #9A98A0;
   --color-accent: #B84A5B;
+  --color-accent-hover: #CC5A6C;
+  --color-accent-soft: rgba(184, 74, 91, 0.16);
+  --color-accent-contrast: #FAF9F6;
+
+  /* Semantic Status Tokens */
+  --color-success: #4EA879;
+  --color-danger: #DF6565;
+  --color-warning: #D49B4B;
+
+  color-scheme: dark;
 }
