@@ -1,0 +1,22 @@
+/* Single source of truth for theme colors and fonts. */
+:root {
+  --color-bg: #F3F2EE;
+  --color-surface: #FAF9F6;
+  --color-border: #E3E2DC;
+  --color-text: #1C1B1F;
+  --color-muted: #5C5A62;
+  --color-accent: #7C2D3A;
+
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+  --color-bg: #0D0C0E;
+  --color-surface: #151417;
+  --color-border: #262429;
+  --color-text: #F3F2EE;
+  --color-muted: #9A98A0;
+  --color-accent: #B84A5B;
+}
