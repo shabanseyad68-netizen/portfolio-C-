@@ -6,6 +6,7 @@ import Spinner from '../ui/Spinner';
 import { Glow } from '../ui/Decorations';
 import { useToast } from '../ui/Toast';
 import { getErrorMessage, sendContactMessage } from '../../api/portfolioApi';
+import { CONTACT_FALLBACK } from '../../data/resumeHighlights';
 
 const EMPTY = { senderName: '', senderEmail: '', subject: '', messageBody: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -83,6 +84,10 @@ export default function ContactSection({ profile }) {
   };
 
   const portfolioHost = typeof window !== 'undefined' ? window.location.host : '';
+  const email = profile.email?.trim() || CONTACT_FALLBACK.email;
+  const location = profile.location?.trim() || CONTACT_FALLBACK.location;
+  const gitHubUrl = profile.gitHubUrl?.trim() || CONTACT_FALLBACK.gitHubUrl;
+  const linkedInUrl = profile.linkedInUrl?.trim() || CONTACT_FALLBACK.linkedInUrl;
 
   return (
     <section id="contact" className="relative scroll-mt-20 overflow-hidden pb-16 pt-20 sm:pt-28">
@@ -100,56 +105,53 @@ export default function ContactSection({ profile }) {
 
         <Reveal delay={0.05} className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <InfoColumn icon={Phone} title="Phone & Mobile">
-            <p>Available on request</p>
             <p>
-              <a href={`mailto:${profile.email}`} className={linkClass}>
-                Reach out by email
+              <a href={CONTACT_FALLBACK.phoneHref} className={linkClass}>
+                {CONTACT_FALLBACK.phoneDisplay}
+              </a>
+            </p>
+            <p>
+              <a href={`mailto:${email}`} className={linkClass}>
+                Call or email anytime
               </a>
             </p>
           </InfoColumn>
 
           <InfoColumn icon={Mail} title="Email & Portfolio">
-            {profile.email && (
-              <p>
-                <a href={`mailto:${profile.email}`} className={linkClass}>
-                  {profile.email}
-                </a>
-              </p>
-            )}
+            <p>
+              <a href={`mailto:${email}`} className={linkClass}>
+                {email}
+              </a>
+            </p>
             {portfolioHost && <p>{portfolioHost}</p>}
           </InfoColumn>
 
           <InfoColumn icon={MapPin} title="Location">
-            <p>{profile.location || 'Egypt'}</p>
+            <p>{location}</p>
             {profile.isAvailable && <p className="text-[#38B6FF]">Open to opportunities</p>}
           </InfoColumn>
 
           <InfoColumn icon={Share2} title="Social Media">
-            {profile.gitHubUrl && (
-              <p>
-                <a
-                  href={profile.gitHubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 ${linkClass}`}
-                >
-                  <GithubIcon className="h-4 w-4 text-[#38B6FF]" /> GitHub
-                </a>
-              </p>
-            )}
-            {profile.linkedInUrl && (
-              <p>
-                <a
-                  href={profile.linkedInUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 ${linkClass}`}
-                >
-                  <LinkedinIcon className="h-4 w-4 text-[#38B6FF]" /> LinkedIn
-                </a>
-              </p>
-            )}
-            {!profile.gitHubUrl && !profile.linkedInUrl && <p>Coming soon</p>}
+            <p>
+              <a
+                href={gitHubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 ${linkClass}`}
+              >
+                <GithubIcon className="h-4 w-4 text-[#38B6FF]" /> GitHub
+              </a>
+            </p>
+            <p>
+              <a
+                href={linkedInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 ${linkClass}`}
+              >
+                <LinkedinIcon className="h-4 w-4 text-[#38B6FF]" /> LinkedIn
+              </a>
+            </p>
           </InfoColumn>
         </Reveal>
 

@@ -2,8 +2,8 @@ import Reveal from '../common/Reveal';
 import { DotMatrix, Glow, SectionHeading, SkillCapsule } from '../ui/Decorations';
 
 const FALLBACK_BIO_PARAGRAPHS = [
-  'I am a Computer Science student and Full-Stack .NET Developer passionate about building clean, maintainable web applications from database schema to user interface. My core backend stack centers on C#, ASP.NET Core Web API, Entity Framework Core, and SQL Server, paired with modern React and Tailwind CSS on the frontend.',
-  'Through academic coursework, the DEPI Full-Stack .NET track, and freelance engineering projects, I focus on writing well-structured code, designing intuitive REST APIs, and shipping dependable software that solves real-world problems.',
+  'I am a 3rd-year Computer Science student and Full-Stack .NET Developer currently completing the intensive DEPI Full-Stack .NET track. I specialize in building clean, scalable web applications with C#, ASP.NET Core (MVC & Web API), Entity Framework Core, LINQ, and SQL Server, applying SOLID principles, Repository, and Dependency Injection patterns.',
+  'On the frontend, I craft modern, responsive interfaces using React, JavaScript (ES6+), and Tailwind CSS. I enjoy owning features end to end—from normalized database schemas and well-structured APIs to polished user experiences ready for production.',
 ];
 
 function isPlaceholderBio(bio) {

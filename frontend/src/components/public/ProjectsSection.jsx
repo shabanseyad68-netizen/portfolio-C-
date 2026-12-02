@@ -7,7 +7,7 @@ import Reveal from '../common/Reveal';
 import { DotMatrix, Glow, SectionHeading } from '../ui/Decorations';
 import { getAssetUrl } from '../../utils/assetUrl';
 
-const PROJECTS_RANGE = '2024 - 2026';
+const PROJECTS_RANGE = '2026';
 const MAX_BADGES = 4;
 
 function ProjectCard({ project }) {
@@ -34,7 +34,7 @@ function ProjectCard({ project }) {
             src={cover}
             alt={project.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">

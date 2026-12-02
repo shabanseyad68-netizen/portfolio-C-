@@ -3,8 +3,10 @@ export const API_BASE_URL = (
 ).replace(/\/+$/, '');
 
 /**
- * Safely resolves a relative backend asset path (e.g. "/uploads/projects/abc.webp")
- * against VITE_API_BASE_URL for both localhost and MonsterASP.NET deployments.
+ * Safely resolves an asset path:
+ * - Absolute URLs (http/https/data/blob) are returned as-is.
+ * - Backend upload paths ("/uploads/...") are prefixed with VITE_API_BASE_URL.
+ * - Static frontend public paths (e.g. "/images/darak-cover.png") are returned as root-relative paths.
  */
 export function getAssetUrl(relativePath) {
   if (!relativePath || typeof relativePath !== 'string') {
@@ -21,9 +23,15 @@ export function getAssetUrl(relativePath) {
   }
 
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
-  return `${API_BASE_URL}${normalizedPath}`;
+  if (normalizedPath.startsWith('/uploads/')) {
+    return `${API_BASE_URL}${normalizedPath}`;
+  }
+
+  return normalizedPath;
 }
 
-export function getCvDownloadUrl() {
-  return `${API_BASE_URL}/api/profile/cv`;
+export const STATIC_CV_URL = '/Shaban_Sayed_CV.pdf';
+
+export function getCvDownloadUrl(hasBackendCv = false) {
+  return hasBackendCv ? `${API_BASE_URL}/api/profile/cv` : STATIC_CV_URL;
 }

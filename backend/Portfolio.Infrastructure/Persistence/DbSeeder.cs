@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Portfolio.Application.Interfaces;
 using Portfolio.Domain.Entities;
 using Portfolio.Domain.Enums;
 using Portfolio.Infrastructure.Identity;
@@ -12,6 +13,15 @@ namespace Portfolio.Infrastructure.Persistence;
 
 public static class DbSeeder
 {
+    private const string DefaultCvFileUrl = "/uploads/cv/Shaban_Sayed_CV.pdf";
+
+    private static readonly Dictionary<string, string> DefaultProjectCovers = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["darak-real-estate-platform"] = "/images/darak-cover.png",
+        ["personal-developer-portfolio-mini-cms"] = "/images/portfolio-cover.png",
+        ["pubg-chicken-qr-whatsapp-menu"] = "/images/pubg-menu-cover.png"
+    };
+
     public static async Task SeedAsync(IServiceProvider services, CancellationToken cancellationToken = default)
     {
         using var scope = services.CreateScope();
@@ -22,6 +32,7 @@ public static class DbSeeder
         var roleManager = provider.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = provider.GetRequiredService<UserManager<AppUser>>();
         var adminSeed = provider.GetRequiredService<IOptions<AdminSeedSettings>>().Value;
+        var fileStorage = provider.GetRequiredService<IFileStorageService>();
 
         // Admin role
         if (!await roleManager.RoleExistsAsync(RoleNames.Admin))
@@ -50,116 +61,195 @@ public static class DbSeeder
         }
 
         // Default profile row
-        if (!await context.ProfileSettings.AnyAsync(cancellationToken))
+        var defaultCvPhysicalPath = fileStorage.GetPhysicalPath(DefaultCvFileUrl);
+        var hasDefaultCvFile = !string.IsNullOrWhiteSpace(defaultCvPhysicalPath) && File.Exists(defaultCvPhysicalPath);
+
+        var existingProfile = await context.ProfileSettings.FirstOrDefaultAsync(cancellationToken);
+        if (existingProfile is null)
         {
             context.ProfileSettings.Add(new ProfileSettings
             {
                 FullName = "Shaban Sayed",
                 JobTitle = "Full-Stack .NET Developer",
-                Bio = "Welcome to my portfolio.",
-                Email = adminSeed.Email,
+                Bio = "I am a 3rd-year Computer Science student and Full-Stack .NET Developer currently completing the intensive DEPI Full-Stack .NET track. I specialize in building clean, scalable web applications with C#, ASP.NET Core (MVC & Web API), Entity Framework Core, LINQ, and SQL Server, applying SOLID principles, Repository, and Dependency Injection patterns.\n\nOn the frontend, I craft modern, responsive interfaces using React, JavaScript (ES6+), and Tailwind CSS. I enjoy owning features end to end—from normalized database schemas and well-structured APIs to polished user experiences ready for production.",
+                CvFileUrl = hasDefaultCvFile ? DefaultCvFileUrl : null,
+                CvUpdatedAt = hasDefaultCvFile ? DateTime.UtcNow : null,
+                Email = "shabanseyad68@gmail.com",
+                Location = "6th of October, Giza, Egypt",
+                GitHubUrl = "https://github.com/shabanseyad68-netizen",
+                LinkedInUrl = "https://www.linkedin.com/in/shaban-sayed-615232382/",
                 IsAvailable = true
             });
             await context.SaveChangesAsync(cancellationToken);
             logger.LogInformation("Seeded default ProfileSettings.");
         }
+        else if (string.IsNullOrWhiteSpace(existingProfile.CvFileUrl) && hasDefaultCvFile)
+        {
+            existingProfile.CvFileUrl = DefaultCvFileUrl;
+            existingProfile.CvUpdatedAt = DateTime.UtcNow;
+            await context.SaveChangesAsync(cancellationToken);
+            logger.LogInformation("Linked default CV file to existing ProfileSettings.");
+        }
 
-        // Sample Skills (only when empty)
+        // Skills (only when empty)
         if (!await context.Skills.AnyAsync(cancellationToken))
         {
             context.Skills.AddRange(
                 new Skill { Name = "C#", Category = SkillCategory.Backend, DisplayOrder = 1, IsVisible = true },
                 new Skill { Name = "ASP.NET Core 8", Category = SkillCategory.Backend, DisplayOrder = 2, IsVisible = true },
-                new Skill { Name = "Entity Framework Core", Category = SkillCategory.Backend, DisplayOrder = 3, IsVisible = true },
-                new Skill { Name = "RESTful APIs & JWT", Category = SkillCategory.Backend, DisplayOrder = 4, IsVisible = true },
+                new Skill { Name = "ASP.NET Core MVC", Category = SkillCategory.Backend, DisplayOrder = 3, IsVisible = true },
+                new Skill { Name = "Web API & JWT", Category = SkillCategory.Backend, DisplayOrder = 4, IsVisible = true },
+                new Skill { Name = "Entity Framework Core", Category = SkillCategory.Backend, DisplayOrder = 5, IsVisible = true },
+                new Skill { Name = "LINQ", Category = SkillCategory.Backend, DisplayOrder = 6, IsVisible = true },
+                new Skill { Name = "Clean & N-Tier Architecture", Category = SkillCategory.Backend, DisplayOrder = 7, IsVisible = true },
+                new Skill { Name = "SOLID & DI", Category = SkillCategory.Backend, DisplayOrder = 8, IsVisible = true },
                 new Skill { Name = "React", Category = SkillCategory.Frontend, DisplayOrder = 1, IsVisible = true },
                 new Skill { Name = "JavaScript (ES6+)", Category = SkillCategory.Frontend, DisplayOrder = 2, IsVisible = true },
                 new Skill { Name = "Tailwind CSS", Category = SkillCategory.Frontend, DisplayOrder = 3, IsVisible = true },
                 new Skill { Name = "HTML5 & CSS3", Category = SkillCategory.Frontend, DisplayOrder = 4, IsVisible = true },
-                new Skill { Name = "SQL Server", Category = SkillCategory.Database, DisplayOrder = 1, IsVisible = true },
-                new Skill { Name = "T-SQL & Query Optimization", Category = SkillCategory.Database, DisplayOrder = 2, IsVisible = true },
-                new Skill { Name = "Git & GitHub", Category = SkillCategory.Tools, DisplayOrder = 1, IsVisible = true },
-                new Skill { Name = "Swagger / OpenAPI", Category = SkillCategory.Tools, DisplayOrder = 2, IsVisible = true },
-                new Skill { Name = "Postman & Docker", Category = SkillCategory.Tools, DisplayOrder = 3, IsVisible = true }
+                new Skill { Name = "SQL Server & T-SQL", Category = SkillCategory.Database, DisplayOrder = 1, IsVisible = true },
+                new Skill { Name = "Git & GitHub", Category = SkillCategory.Tools, DisplayOrder = 1, IsVisible = true }
             );
             await context.SaveChangesAsync(cancellationToken);
-            logger.LogInformation("Seeded initial sample Skills.");
+            logger.LogInformation("Seeded Skills.");
         }
 
-        // Sample Projects (only when empty)
+        // Projects (only when empty)
         if (!await context.Projects.AnyAsync(cancellationToken))
         {
             context.Projects.AddRange(
                 new Project
                 {
-                    Title = "FixNGo — On-Demand Maintenance Platform",
-                    Slug = "fixngo-maintenance-platform",
-                    ShortSummary = "Full-stack service marketplace connecting homeowners with verified technicians, featuring booking workflows, role-based access, and live status tracking.",
-                    KeyHighlights = "Architected Clean Architecture ASP.NET Core 8 API with EF Core and SQL Server\nImplemented JWT authentication with role-based permissions for customers, technicians, and admins\nBuilt responsive React dashboard with real-time booking filters and service history",
+                    Title = "Darak — Real Estate Listing & Inquiry Platform",
+                    Slug = "darak-real-estate-platform",
+                    ShortSummary = "Full-stack real estate listing and inquiry web application featuring property image uploads, map integration, customer inquiries, and an admin approval workflow.",
+                    KeyHighlights = "Engineered using ASP.NET Core 8 MVC and N-Tier Architecture with Entity Framework Core and SQL Server.\nBuilt admin approval workflows for property listings, multi-image uploads, and interactive map links.\nDeployed live to production on MonsterASP.NET with structured inquiry routing.",
                     Category = "Full-Stack",
-                    TechStack = "ASP.NET Core 8, EF Core, SQL Server, React, Tailwind CSS",
-                    GitHubUrl = "https://github.com",
-                    LiveDemoUrl = "https://example.com",
-                    Year = 2025,
+                    TechStack = "ASP.NET Core 8 MVC, N-Tier Architecture, EF Core, SQL Server, Bootstrap",
+                    GitHubUrl = null,
+                    LiveDemoUrl = "https://darak-eg.runasp.net/",
+                    Year = 2026,
                     DisplayOrder = 1,
-                    IsVisible = true
+                    IsVisible = true,
+                    Images = new List<ProjectImage>
+                    {
+                        new ProjectImage
+                        {
+                            ImageUrl = DefaultProjectCovers["darak-real-estate-platform"],
+                            IsCover = true,
+                            DisplayOrder = 1
+                        }
+                    }
                 },
                 new Project
                 {
-                    Title = "Inventory & Order Management API",
-                    Slug = "inventory-order-management-api",
-                    ShortSummary = "High-throughput .NET 8 Web API for multi-warehouse stock tracking, automated reorder alerts, and transactional invoice generation.",
-                    KeyHighlights = "Designed normalized SQL Server schema with Fluent API configurations and indexed queries\nAdded global exception handling, request validation, and Swagger Bearer documentation\nReduced report query latency by optimizing LINQ projections and pagination",
-                    Category = "Backend API",
-                    TechStack = "C#, .NET 8, SQL Server, Identity, Swagger",
-                    GitHubUrl = "https://github.com",
-                    Year = 2025,
-                    DisplayOrder = 2,
-                    IsVisible = true
-                },
-                new Project
-                {
-                    Title = "Editorial Portfolio & Mini CMS",
-                    Slug = "editorial-portfolio-mini-cms",
-                    ShortSummary = "Decoupled personal portfolio and admin CMS powered by ASP.NET Core 8 and React, with multi-image uploads, CV tracking, and Light/Dark themes.",
-                    KeyHighlights = "Built reusable Chalk & Oxblood design system with CSS variables and Framer Motion\nImplemented secure admin-only JWT endpoints with safe disk file management\nDelivered fast single-payload home endpoint and contact inbox workflow",
+                    Title = "Personal Developer Portfolio & Mini-CMS",
+                    Slug = "personal-developer-portfolio-mini-cms",
+                    ShortSummary = "Decoupled personal developer portfolio and admin mini-CMS powered by ASP.NET Core 8 Web API and React, featuring dynamic project/certificate management and CV download tracking.",
+                    KeyHighlights = "Architected a decoupled .NET 8 Web API backend with JWT authentication, EF Core, and SQL Server.\nBuilt a custom React + Tailwind CSS frontend with Atmospheric Dark Tech design and smooth section navigation.\nIntegrated dynamic CMS endpoints for managing profile details, projects, skills, certificates, and contact messages.",
                     Category = "Full-Stack",
-                    TechStack = "ASP.NET Core 8, React, Vite, Tailwind CSS, Framer Motion",
-                    GitHubUrl = "https://github.com",
+                    TechStack = "ASP.NET Core 8 API, EF Core, SQL Server, React, Tailwind CSS",
+                    GitHubUrl = "https://github.com/shabanseyad68-netizen/portfolio-C-",
+                    LiveDemoUrl = null,
+                    Year = 2026,
+                    DisplayOrder = 2,
+                    IsVisible = true,
+                    Images = new List<ProjectImage>
+                    {
+                        new ProjectImage
+                        {
+                            ImageUrl = DefaultProjectCovers["personal-developer-portfolio-mini-cms"],
+                            IsCover = true,
+                            DisplayOrder = 1
+                        }
+                    }
+                },
+                new Project
+                {
+                    Title = "Pubg Chicken — QR Table-Ordering & WhatsApp Menu",
+                    Slug = "pubg-chicken-qr-whatsapp-menu",
+                    ShortSummary = "Arabic RTL QR-code table-ordering restaurant web menu with dynamic table detection, item customization, LocalStorage order history, and direct WhatsApp checkout.",
+                    KeyHighlights = "Implemented URL-based dynamic table detection (?table=X), category filtering, and item customization.\nBuilt an interactive cart and checkout flow that formats and routes customer orders directly to WhatsApp.\nAdded client-side LocalStorage order history with one-tap reorder and call-waiter functionality, deployed on Vercel.",
+                    Category = "Frontend",
+                    TechStack = "HTML5, CSS3, JavaScript (ES6+), LocalStorage, Vercel",
+                    GitHubUrl = null,
+                    LiveDemoUrl = "https://pubg-chicken-menu.vercel.app/",
                     Year = 2026,
                     DisplayOrder = 3,
-                    IsVisible = true
+                    IsVisible = true,
+                    Images = new List<ProjectImage>
+                    {
+                        new ProjectImage
+                        {
+                            ImageUrl = DefaultProjectCovers["pubg-chicken-qr-whatsapp-menu"],
+                            IsCover = true,
+                            DisplayOrder = 1
+                        }
+                    }
                 }
             );
             await context.SaveChangesAsync(cancellationToken);
-            logger.LogInformation("Seeded initial sample Projects.");
+            logger.LogInformation("Seeded Projects.");
+        }
+        else
+        {
+            var coverSlugs = DefaultProjectCovers.Keys.ToList();
+            var projectsNeedingCovers = await context.Projects
+                .Include(p => p.Images)
+                .Where(p => coverSlugs.Contains(p.Slug) && !p.Images.Any())
+                .ToListAsync(cancellationToken);
+
+            if (projectsNeedingCovers.Count > 0)
+            {
+                foreach (var project in projectsNeedingCovers)
+                {
+                    project.Images.Add(new ProjectImage
+                    {
+                        ImageUrl = DefaultProjectCovers[project.Slug],
+                        IsCover = true,
+                        DisplayOrder = 1
+                    });
+                }
+
+                await context.SaveChangesAsync(cancellationToken);
+                logger.LogInformation("Seeded default cover images for {Count} existing projects.", projectsNeedingCovers.Count);
+            }
         }
 
-        // Sample Certificates (only when empty)
+        // Certificates (only when empty)
         if (!await context.Certificates.AnyAsync(cancellationToken))
         {
             context.Certificates.AddRange(
                 new Certificate
                 {
-                    Title = "ASP.NET Core Full-Stack Web Development",
-                    Issuer = "Microsoft Learn / Route Academy",
-                    IssueDate = new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-                    CredentialUrl = "https://learn.microsoft.com",
+                    Title = "ASP.NET Core: SOLID, Repository & Dependency Injection",
+                    Issuer = "DotNetWithElwakeel · Score: 39/40 (98%)",
+                    IssueDate = new DateTime(2026, 11, 15, 0, 0, 0, DateTimeKind.Utc),
+                    CredentialUrl = null,
                     DisplayOrder = 1,
                     IsVisible = true
                 },
                 new Certificate
                 {
-                    Title = "SQL Server Database Design & T-SQL",
-                    Issuer = "Microsoft Certified Training",
-                    IssueDate = new DateTime(2025, 2, 15, 0, 0, 0, DateTimeKind.Utc),
-                    CredentialUrl = "https://learn.microsoft.com",
+                    Title = "LINQ & ORM (EF Core) in Practice",
+                    Issuer = "DotNetWithElwakeel · Score: 40/40 (100%)",
+                    IssueDate = new DateTime(2026, 10, 15, 0, 0, 0, DateTimeKind.Utc),
+                    CredentialUrl = null,
                     DisplayOrder = 2,
+                    IsVisible = true
+                },
+                new Certificate
+                {
+                    Title = "C# Advanced Design",
+                    Issuer = "DotNetWithElwakeel · Score: 36/40 (90%)",
+                    IssueDate = new DateTime(2026, 10, 15, 0, 0, 0, DateTimeKind.Utc),
+                    CredentialUrl = null,
+                    DisplayOrder = 3,
                     IsVisible = true
                 }
             );
             await context.SaveChangesAsync(cancellationToken);
-            logger.LogInformation("Seeded initial sample Certificates.");
+            logger.LogInformation("Seeded Certificates.");
         }
     }
 

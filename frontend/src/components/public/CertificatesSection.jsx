@@ -67,7 +67,7 @@ export default function CertificatesGrid({ certificates }) {
 
                   <div className="mt-auto flex items-center justify-between pt-4 font-mono text-xs text-[#B8C0CC]">
                     <span>{formatDate(cert.issueDate)}</span>
-                    {cert.credentialUrl && (
+                    {cert.credentialUrl?.trim() && (
                       <a
                         href={cert.credentialUrl}
                         target="_blank"

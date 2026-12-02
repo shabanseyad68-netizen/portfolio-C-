@@ -29,7 +29,7 @@ export default function ExperienceSection() {
                 <div>
                   <h3 className="font-heading text-lg font-bold text-white sm:text-xl">{item.organization}</h3>
                   <p className="mt-1 text-base text-[#B8C0CC]">
-                    {item.role} {item.years}
+                    {item.role} | {item.years}
                   </p>
                 </div>
               </div>

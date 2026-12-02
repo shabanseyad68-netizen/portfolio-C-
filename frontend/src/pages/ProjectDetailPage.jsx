@@ -118,7 +118,7 @@ export default function ProjectDetailPage() {
                       <img
                         src={getAssetUrl(activeImage.imageUrl)}
                         alt={project.title}
-                        className="h-full w-full object-contain"
+                        className="h-full w-full object-cover object-top"
                       />
                     )}
                   </div>
@@ -137,7 +137,7 @@ export default function ProjectDetailPage() {
                                 : 'border-white/15 opacity-70 hover:opacity-100'
                             }`}
                           >
-                            <img src={getAssetUrl(image.imageUrl)} alt="" className="h-full w-full object-cover" />
+                            <img src={getAssetUrl(image.imageUrl)} alt="" className="h-full w-full object-cover object-top" />
                           </button>
                         </li>
                       ))}

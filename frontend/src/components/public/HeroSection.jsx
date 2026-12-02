@@ -4,13 +4,8 @@ import { EndpointLine, Glow } from '../ui/Decorations';
 import { getCvDownloadUrl } from '../../utils/assetUrl';
 
 const YEAR = new Date().getFullYear();
-const FALLBACK_HERO_BIO =
-  'Computer Science student and Full-Stack .NET Developer crafting scalable ASP.NET Core APIs, SQL Server architectures, and responsive React interfaces.';
-
-function isPlaceholderBio(bio) {
-  const trimmed = (bio || '').trim();
-  return !trimmed || trimmed.length < 40 || /^welcome to my portfolio\.?$/i.test(trimmed);
-}
+const HERO_BIO =
+  'Computer Science student and Full-Stack .NET Developer building clean, scalable ASP.NET Core applications, SQL Server architectures, and modern responsive interfaces.';
 
 function scrollTo(hash) {
   document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -19,8 +14,8 @@ function scrollTo(hash) {
 export default function HeroSection({ profile }) {
   const name = profile.fullName?.trim() || 'Shaban Sayed';
   const headline = profile.jobTitle?.trim() || 'Full-Stack .NET Developer';
-  const firstParagraph = (profile.bio || '').split(/\n+/).find(Boolean);
-  const bio = isPlaceholderBio(firstParagraph) ? FALLBACK_HERO_BIO : firstParagraph;
+  const bio = HERO_BIO;
+  const cvUrl = getCvDownloadUrl(Boolean(profile?.hasCv));
 
   return (
     <section
@@ -62,7 +57,8 @@ export default function HeroSection({ profile }) {
               View Projects
             </button>
             <a
-              href={getCvDownloadUrl()}
+              href={cvUrl}
+              download="Shaban_Sayed_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center gap-2 border border-white/40 px-7 text-sm font-medium text-white transition-colors hover:border-[#38B6FF] hover:text-[#38B6FF]"
