@@ -141,7 +141,7 @@ export const FALLBACK_HOME_PORTFOLIO = {
       issuer: 'DotNetWithElwakeel · Score: 39/40 (98%)',
       issueDate: '2026-11-15T00:00:00Z',
       credentialUrl: null,
-      imageUrl: null,
+      imageUrl: '/certificates/solid.jpg',
       displayOrder: 1,
     },
     {
@@ -150,7 +150,7 @@ export const FALLBACK_HOME_PORTFOLIO = {
       issuer: 'DotNetWithElwakeel · Score: 40/40 (100%)',
       issueDate: '2026-10-15T00:00:00Z',
       credentialUrl: null,
-      imageUrl: null,
+      imageUrl: '/certificates/linq.jpg',
       displayOrder: 2,
     },
     {
@@ -159,7 +159,7 @@ export const FALLBACK_HOME_PORTFOLIO = {
       issuer: 'DotNetWithElwakeel · Score: 36/40 (90%)',
       issueDate: '2026-10-15T00:00:00Z',
       credentialUrl: null,
-      imageUrl: null,
+      imageUrl: '/certificates/csharp.jpg',
       displayOrder: 3,
     },
   ],

@@ -51,7 +51,8 @@ export default function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            aria-hidden="true"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
@@ -61,21 +62,21 @@ export default function Modal({
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className={`relative z-10 w-full ${
               SIZE_CLASSES[size] || SIZE_CLASSES.md
-            } max-h-[90vh] overflow-y-auto rounded-lg border border-border bg-surface text-content shadow-xl`}
+            } max-h-[90vh] overflow-y-auto rounded-lg border border-white/15 bg-[#0D1117] text-white shadow-2xl`}
           >
             {(title || onClose) && (
-              <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
-                <div>
+              <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+                <div className="min-w-0">
                   {title && (
                     <h2
                       id="modal-title"
-                      className="font-heading text-lg font-semibold text-content"
+                      className="font-heading text-base font-bold text-white sm:text-lg"
                     >
                       {title}
                     </h2>
                   )}
                   {description && (
-                    <p className="mt-1 text-sm text-muted">{description}</p>
+                    <p className="mt-1 text-xs text-[#B8C0CC] sm:text-sm">{description}</p>
                   )}
                 </div>
                 {onClose && (
@@ -83,15 +84,15 @@ export default function Modal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close modal"
-                    className="rounded-md p-1.5 text-muted transition-colors hover:bg-bg hover:text-content"
+                    className="shrink-0 cursor-pointer rounded-md p-1.5 text-[#B8C0CC] transition-colors hover:bg-white/10 hover:text-white"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-5 w-5" />
                   </button>
                 )}
               </div>
             )}
 
-            <div className="px-6 py-5">{children}</div>
+            <div className="p-4 sm:p-6">{children}</div>
           </motion.div>
         </div>
       )}
