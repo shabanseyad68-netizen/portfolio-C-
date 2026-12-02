@@ -6,6 +6,7 @@ export const AUTH_UNAUTHORIZED_EVENT = 'portfolio:auth-unauthorized';
 
 const axiosClient = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },

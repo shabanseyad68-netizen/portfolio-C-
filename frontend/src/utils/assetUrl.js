@@ -1,11 +1,13 @@
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'https://localhost:7001'
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://shaban-portfolio-api.runasp.net'
 ).replace(/\/+$/, '');
 
 /**
  * Safely resolves an asset path:
  * - Absolute URLs (http/https/data/blob) are returned as-is.
- * - Backend upload paths ("/uploads/...") are prefixed with VITE_API_BASE_URL.
+ * - Backend upload paths ("/uploads/...") are prefixed with VITE_API_URL.
  * - Static frontend public paths (e.g. "/images/darak-cover.png") are returned as root-relative paths.
  */
 export function getAssetUrl(relativePath) {

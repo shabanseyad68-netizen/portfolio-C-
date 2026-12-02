@@ -1,13 +1,45 @@
 import axiosClient from './axiosClient';
+import { FALLBACK_HOME_PORTFOLIO, getFallbackProjectBySlug } from '../data/portfolioFallback';
+
+function isCanceledError(error, signal) {
+  return (
+    signal?.aborted ||
+    error?.code === 'ERR_CANCELED' ||
+    error?.name === 'CanceledError'
+  );
+}
 
 export async function fetchHome(signal) {
-  const { data } = await axiosClient.get('/api/portfolio/home', { signal });
-  return data;
+  try {
+    const { data } = await axiosClient.get('/api/portfolio/home', { signal });
+    if (data && data.profile) {
+      return data;
+    }
+    return FALLBACK_HOME_PORTFOLIO;
+  } catch (error) {
+    if (isCanceledError(error, signal)) {
+      throw error;
+    }
+    console.warn('Portfolio API unavailable, rendering fallback portfolio data.', error?.message || error);
+    return FALLBACK_HOME_PORTFOLIO;
+  }
 }
 
 export async function fetchProject(slug, signal) {
-  const { data } = await axiosClient.get(`/api/projects/${encodeURIComponent(slug)}`, { signal });
-  return data;
+  try {
+    const { data } = await axiosClient.get(`/api/projects/${encodeURIComponent(slug)}`, { signal });
+    return data;
+  } catch (error) {
+    if (isCanceledError(error, signal)) {
+      throw error;
+    }
+    const fallbackProject = getFallbackProjectBySlug(slug);
+    if (fallbackProject) {
+      console.warn(`Project API unavailable for "${slug}", rendering fallback project data.`);
+      return fallbackProject;
+    }
+    throw error;
+  }
 }
 
 export async function sendContactMessage(payload) {

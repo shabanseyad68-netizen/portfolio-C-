@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { fetchHome, getErrorMessage } from '../api/portfolioApi';
+import { fetchHome } from '../api/portfolioApi';
+import { FALLBACK_HOME_PORTFOLIO } from '../data/portfolioFallback';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { HomeSkeleton } from '../components/common/Skeleton';
@@ -14,24 +15,22 @@ import ContactSection from '../components/public/ContactSection';
 export default function HomePage() {
   const { hash } = useLocation();
   const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
-
-  const retry = useCallback(() => {
-    setError(null);
-    setData(null);
-    setAttempt((n) => n + 1);
-  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
     fetchHome(controller.signal)
       .then(setData)
       .catch((err) => {
-        if (err.code !== 'ERR_CANCELED') setError(getErrorMessage(err, 'Could not load the portfolio.'));
+        if (
+          !controller.signal.aborted &&
+          err?.code !== 'ERR_CANCELED' &&
+          err?.name !== 'CanceledError'
+        ) {
+          setData(FALLBACK_HOME_PORTFOLIO);
+        }
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, []);
 
   // Start at the top when arriving without a hash (e.g. back from /projects/:slug)
   useEffect(() => {
@@ -51,18 +50,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-bg text-content">
       <Navbar />
-      {error ? (
-        <div className="mx-auto max-w-md px-6 py-32 text-center">
-          <p className="text-[#B8C0CC]">{error}</p>
-          <button
-            type="button"
-            onClick={retry}
-            className="mt-6 inline-flex h-11 items-center border border-white/40 px-6 text-sm font-medium text-white transition-colors hover:border-[#38B6FF] hover:text-[#38B6FF]"
-          >
-            Try again
-          </button>
-        </div>
-      ) : !data ? (
+      {!data ? (
         <HomeSkeleton />
       ) : (
         <main>
