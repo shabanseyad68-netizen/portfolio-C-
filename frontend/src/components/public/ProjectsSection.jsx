@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from '../common/BrandIcons';
 import Reveal from '../common/Reveal';
-import { DotMatrix, Glow, SectionHeading } from '../ui/Decorations';
+import { Glow, SectionHeading } from '../ui/Decorations';
 import { getAssetUrl } from '../../utils/assetUrl';
 
 const PROJECTS_RANGE = '2026';
@@ -120,9 +120,6 @@ export default function ProjectsSection({ projects }) {
       <Glow color="purple" className="bottom-[-6%] right-[-6%] h-[300px] w-[300px] opacity-40 sm:h-[420px] sm:w-[420px]" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Background DotMatrix accent positioned cleanly without pushing the year down */}
-        <DotMatrix className="pointer-events-none absolute -top-6 right-[36%] hidden opacity-70 lg:grid" />
-
         <Reveal className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <SectionHeading>Selected Projects</SectionHeading>

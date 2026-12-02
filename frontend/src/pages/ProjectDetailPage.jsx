@@ -6,7 +6,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Skeleton from '../components/common/Skeleton';
 import Reveal from '../components/common/Reveal';
-import { DotMatrix, Glow } from '../components/ui/Decorations';
+import { Glow } from '../components/ui/Decorations';
 import { GithubIcon } from '../components/common/BrandIcons';
 import { getAssetUrl } from '../utils/assetUrl';
 
@@ -159,10 +159,7 @@ export default function ProjectDetailPage() {
                   </ul>
                 </div>
                 <div className="md:col-span-5">
-                  <div className="flex items-start justify-between gap-4">
-                    <h2 className="font-heading text-xl font-bold text-white">Tech Stack</h2>
-                    <DotMatrix className="hidden opacity-70 sm:grid" />
-                  </div>
+                  <h2 className="font-heading text-xl font-bold text-white">Tech Stack</h2>
                   <div className="mt-6 flex flex-wrap gap-2.5">
                     {project.techStack.map((tech) => (
                       <span

@@ -10,20 +10,6 @@ export function EndpointLine({ ends = 'right', className = '' }) {
   );
 }
 
-/** 5 x 6 grid of tiny sky-blue dots. */
-export function DotMatrix({ className = '' }) {
-  return (
-    <div
-      className={`grid grid-cols-6 gap-x-4 gap-y-3.5 ${className}`}
-      aria-hidden="true"
-    >
-      {Array.from({ length: 30 }, (_, i) => (
-        <span key={i} className="h-1 w-1 rounded-full bg-[#38B6FF]" />
-      ))}
-    </div>
-  );
-}
-
 /** Bold uppercase title with a solid sky-blue accent bar. */
 export function SectionHeading({ children, as: Tag = 'h2', className = '' }) {
   return (
